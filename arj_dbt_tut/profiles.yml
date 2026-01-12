@@ -1,0 +1,11 @@
+arj_dbt_tut:
+  outputs:
+    dev:
+      catalog: db_tutorial_dev
+      host: adb-7405613593786491.11.azuredatabricks.net
+      http_path: /sql/1.0/warehouses/1f339caae2c71512
+      schema: default
+      threads: 1
+      token: dapiff7f109e60fb9d9d057ab86b20e7207e-3
+      type: databricks
+  target: dev
