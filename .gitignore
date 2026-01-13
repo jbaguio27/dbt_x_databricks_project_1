@@ -5,6 +5,7 @@ build/
 dist/
 wheels/
 *.egg-info
+arj_dbt_tut/profiles.yml
 
 # Virtual environments
 .venv
