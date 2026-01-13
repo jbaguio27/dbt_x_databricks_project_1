@@ -1,0 +1,1 @@
+{%- set var_name = 'Maria Arjane' -%} {{- var_name -}}
