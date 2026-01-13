@@ -1,4 +1,5 @@
 {
     "dbt.perspectiveTheme": "Monokai",
-    "dbt.enableNewLineagePanel": true
+    "dbt.enableNewLineagePanel": true,
+    "editor.experimentalGpuAcceleration": "on"
 }

@@ -4,7 +4,44 @@ models:
   - name: bronze_date #  Must match the filename of a model -- including case sensitivity.
     config:
       materialized: view
+      schema: bronze
 
   - name: bronze_product
     config:
       materialized: view
+
+  - name: bronze_sales
+    columns:
+      - name: sales_id
+        description: "The unique identifier for each sale."
+        tests:
+          - unique
+          - not_null
+      - name: gross_amount
+        description: "The gross amount of the sale before discounts and taxes."
+        data_tests:
+          - generic_non_negative
+
+  - name: bronze_store
+    columns:
+      - name: store_sk
+        description: "The unique identifier for each store."
+        tests:
+          - unique
+          - not_null
+      - name: store_name
+        description: "The name of the store."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['MegaMart Manhattan','MegaMart Brooklyn','MegaMart Austin','MegaMart San Jose','MegaMart Toronto']
+              config:
+                severity: warn
+      - name: country
+        description: "The country where the store is located."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['USA','Canada','Mexico']
+              config:
+                severity: warn
